@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-base: #080c14;
+  --color-panel: #0d1421;
+  --color-raised: #111b2b;
+  --color-line: #1d2b3d;
+  --color-accent: #39b8ff;
+  --color-violet: #7c6cff;
+  --color-ok: #21c98b;
+  --color-warn: #f5b942;
+  --color-crit: #ff5364;
+  --color-high: #ff8a4c;
+  --color-fg: #edf4fc;
+  --color-muted: #91a2b8;
+  --color-dim: #5d6f86;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: #080c14;
+  color: #edf4fc;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(57, 184, 255, 0.07), transparent 60%),
+    radial-gradient(700px 500px at 0% 100%, rgba(124, 108, 255, 0.05), transparent 60%);
+  z-index: 0;
+}
+
+::selection {
+  background: rgba(57, 184, 255, 0.3);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #1d2b3d transparent;
+}
+
+:focus-visible {
+  outline: 2px solid #39b8ff;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+    background: rgba(57, 184, 255, 0.1);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.flow-line {
+  stroke-dasharray: 4 8;
+  animation: flow 1.4s linear infinite;
+}
+.pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse-ring 2.4s ease-out infinite;
+}
+.row-in {
+  animation: row-in 0.6s ease-out;
+}
+.skeleton {
+  background: linear-gradient(90deg, #111b2b 25%, #17243a 50%, #111b2b 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-line,
+  .pulse-ring,
+  .row-in,
+  .skeleton {
+    animation: none;
+  }
+}
+.reduce-motion .flow-line,
+.reduce-motion .pulse-ring,
+.reduce-motion .row-in {
+  animation: none;
+}
