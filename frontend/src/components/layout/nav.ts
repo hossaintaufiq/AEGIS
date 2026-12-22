@@ -3,6 +3,7 @@ import {
   Bug,
   LayoutDashboard,
   Network,
+  Plug,
   Radar,
   ServerCog,
   Settings,
@@ -23,6 +24,7 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/incidents", label: "Incidents", icon: Siren },
   { href: "/vulnerabilities", label: "Vulnerability Center", icon: Bug },
   { href: "/infrastructure", label: "Infrastructure", icon: ServerCog },
+  { href: "/integrations", label: "Integrations", icon: Plug },
   { href: "/audit", label: "Activity & Audit Logs", icon: Activity },
   { href: "/settings", label: "Settings", icon: Settings },
 ];

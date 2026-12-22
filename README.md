@@ -68,6 +68,7 @@ Each agent has an operational state (Operational, Analyzing, Investigating, Resp
 | **Infrastructure** | Asset inventory with health, risk and posture, an interactive dependency map, asset detail drawer |
 | **Activity & Audit Logs** | Searchable, filterable record of agent activity, user actions, security events, configuration changes, approvals and responses |
 | **Security Simulation** | Three replayable, scripted scenarios (below) |
+| **Integrations** | What a client provides (cloud, identity, logs, SDK, security tools), the onboarding trust ladder, approval-gated action permissions and the paperwork checklist. See [`docs/CLIENT-INTEGRATION.md`](docs/CLIENT-INTEGRATION.md) |
 | **Settings** | Environment label, telemetry stream, notification and motion preferences, reset demo data |
 
 The shell includes a collapsible sidebar, breadcrumbs, global search (`Ctrl K`), environment selector, notification center, system health indicator and user menu.
@@ -81,6 +82,12 @@ Each scenario runs the same way: introduction, agents activating, a growing inve
 - **C. Suspicious Privilege Escalation.** Privilege changes on `production-api-01`, multi-agent correlation, proposed containment.
 
 Approving or rejecting changes the shared state: the incident status, event statuses, agent states, vulnerability status (scenario B) and audit log all update, so the rest of the app stays coherent.
+
+---
+
+## Client integration
+
+How a client's systems connect to AEGIS, what each input feeds, and how it flows into investigation is documented in [`docs/CLIENT-INTEGRATION.md`](docs/CLIENT-INTEGRATION.md).
 
 ---
 

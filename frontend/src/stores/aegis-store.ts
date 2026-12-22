@@ -86,6 +86,7 @@ interface AegisState {
   selection: Record<DetailKind, string | null>;
   ui: UiState;
   scenario: ScenarioRun;
+  actionPermissions: Record<string, boolean>;
 
   tick: () => void;
   togglePause: () => void;
@@ -99,6 +100,7 @@ interface AegisState {
   markAllNotificationsRead: () => void;
   decideIncident: (id: string, decision: "approved" | "rejected") => void;
   agentDemoAction: (id: AgentId, action: string) => void;
+  setActionPermission: (id: string, label: string, enabled: boolean) => void;
   selectScenario: (id: string) => void;
   startScenario: () => void;
   decideScenario: (decision: "approved" | "rejected") => void;
@@ -124,6 +126,7 @@ function baseState() {
     notifications: DEMO_NOTIFICATIONS,
     selection: emptySelection(),
     scenario: IDLE_RUN,
+    actionPermissions: {} as Record<string, boolean>,
   };
 }
 
@@ -297,6 +300,15 @@ export const useAegisStore = create<AegisState>((set) => ({
         ].slice(0, MAX_AUDIT),
       };
     }),
+
+  setActionPermission: (id, label, enabled) =>
+    set((s) => ({
+      actionPermissions: { ...s.actionPermissions, [id]: enabled },
+      audit: [
+        audit(s.clock, { actor: "Admin (demo user)", actorType: "user", category: "config-change", action: enabled ? "Enabled action permission" : "Disabled action permission", target: label, outcome: "simulated", details: "Limited action permission changed in the demo. Approval policy still applies. No real credential involved." }),
+        ...s.audit,
+      ].slice(0, MAX_AUDIT),
+    })),
 
   selectScenario: (id) =>
     set((s) => {
