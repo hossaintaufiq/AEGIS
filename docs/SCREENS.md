@@ -20,14 +20,14 @@
 - [x] threat-intel
 - [x] vulnerabilities and vulnerabilities/[id]
 - [x] assets and assets/[id] (graph)
-- [ ] integrations, integrations/[id], integrations/new (4 wizards)
-- [ ] policies (matrix, simulator, history, kill switch + banner)
-- [ ] reports (preview, print, CSV)
-- [ ] audit (filters, export, drawer, immutable)
-- [ ] team (invite, roles, MFA, deactivate)
-- [ ] settings (org, notifications, API keys, webhooks, retention, residency, SSO, plan/usage)
+- [x] integrations, integrations/[id], integrations/new (4 wizards)
+- [x] policies (matrix, simulator, history, kill switch + banner)
+- [x] reports (preview, print, CSV)
+- [x] audit (filters, export, drawer, immutable)
+- [x] team (invite, roles, MFA, deactivate)
+- [x] settings (org, notifications, API keys, webhooks, retention, residency, SSO, plan/usage)
 - [x] simulation (lab)
-- [ ] onboarding checklist
+- [x] onboarding checklist
 
 ## Super Admin portal `/admin`
 - [x] overview
@@ -38,9 +38,9 @@
 - [ ] health
 - [ ] templates
 - [ ] isolation
-- [ ] audit
-- [ ] team
-- [ ] settings
+- [x] audit
+- [x] team
+- [x] settings
 - [ ] support access banner / session flow
 
 ## Cross-cutting
