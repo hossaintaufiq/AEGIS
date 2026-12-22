@@ -26,3 +26,13 @@ for (const theme of ["dark", "light"] as const) {
     }
   });
 }
+
+for (const theme of ["dark", "light"] as const) {
+  test(`login screenshot (${theme})`, async ({ page }) => {
+    await page.goto("/login");
+    await page.evaluate((t) => { localStorage.clear(); document.documentElement.classList.toggle("light", t === "light"); }, theme);
+    await page.getByRole("heading", { level: 1 }).waitFor();
+    await page.waitForTimeout(3000);
+    await page.screenshot({ path: `${OUT}/login-${theme}.png` });
+  });
+}
