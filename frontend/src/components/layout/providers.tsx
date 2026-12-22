@@ -4,6 +4,8 @@ import { useEffect } from "react";
 import * as Tooltip from "@radix-ui/react-tooltip";
 import { persistNow, useApp } from "@/stores/app-store";
 import { Toaster } from "@/components/ui/toast";
+import { CommandPalette } from "@/features/demo/command-palette";
+import { GuidedDemo } from "@/features/demo/guided-demo";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   const hydrate = useApp((s) => s.hydrate);
@@ -30,6 +32,8 @@ export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <Tooltip.Provider delayDuration={250}>
       {children}
+      <CommandPalette />
+      <GuidedDemo />
       <Toaster />
     </Tooltip.Provider>
   );
