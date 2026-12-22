@@ -6,7 +6,7 @@ test("login shows the demo label, demo accounts and rejects bad credentials", as
   await expect(page.getByText("Demo environment: simulated data").first()).toBeVisible();
   await expect(page.getByRole("heading", { name: "Demo accounts" })).toBeVisible();
   await page.getByLabel("Work email").fill("nobody@nowhere.example");
-  await page.getByLabel("Password").fill("wrong");
+  await page.getByLabel("Password", { exact: true }).fill("wrong");
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
   await expect(page.getByText("Email or password is incorrect.")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Demo accounts" })).toBeVisible();
