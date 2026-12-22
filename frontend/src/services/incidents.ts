@@ -170,7 +170,10 @@ export const incidentService = {
     inc.status = "false_positive";
     inc.falsePositiveReason = reason.trim();
     inc.updatedAt = nowIso();
-    for (const a of db.actions.filter((x) => x.incidentId === id && (x.status === "pending_approval" || x.status === "proposed"))) a.status = "rejected", a.outcomeNote = "Withdrawn: incident closed as a false positive.";
+    for (const a of db.actions.filter((x) => x.incidentId === id && (x.status === "pending_approval" || x.status === "proposed"))) {
+      a.status = "rejected";
+      a.outcomeNote = "Withdrawn: incident closed as a false positive.";
+    }
     writeAudit({ tenantId: ctx.tenantId, actorType: "human", actor: userName(ctx.userId), action: "Marked false positive", target: id, outcome: "success", approvalId: null, detail: reason.trim() });
     touch();
   },

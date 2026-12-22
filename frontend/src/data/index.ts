@@ -47,11 +47,20 @@ export function buildDb(): Db {
   return db;
 }
 
-export const DEMO_ACCOUNTS = [
-  { role: "super_admin", email: "ravi.castellan@aegis.example", label: "Super Admin", portal: "Admin portal" },
-  { role: "platform_support", email: "tomas.brandt@aegis.example", label: "Platform Support", portal: "Admin portal" },
-  { role: "client_admin", email: "", label: "Client Admin", portal: "Nodibazar" },
-  { role: "analyst", email: "", label: "Security Analyst", portal: "Nodibazar" },
-  { role: "approver", email: "", label: "Approver", portal: "Nodibazar" },
-  { role: "auditor", email: "", label: "Auditor", portal: "Nodibazar" },
-] as const;
+export interface DemoAccount { role: User["role"]; label: string; email: string; name: string; portal: string; note: string }
+
+/** Demo accounts are derived from the dataset so they can never drift from it. */
+export function demoAccounts(db: Db): DemoAccount[] {
+  const pick = (tenantId: string, role: User["role"]) => db.users.find((u) => u.tenantId === tenantId && u.role === role && u.active)!;
+  const t = (id: string) => db.tenants.find((x) => x.id === id)!.name;
+  const row = (u: User, label: string, portal: string, note: string): DemoAccount => ({ role: u.role, label, email: u.email, name: u.name, portal, note });
+  return [
+    row(db.users.find((u) => u.id === "usr_ad1")!, "Super Admin", "Admin portal", "Sees client metadata only. Needs a support session to view client data."),
+    row(db.users.find((u) => u.id === "usr_ad2")!, "Platform Support", "Admin portal", "Starts time-boxed, read-only support sessions."),
+    row(pick("ten_nodibazar", "client_admin"), "Client Admin", t("ten_nodibazar"), "Manages users, integrations, policy and approvals."),
+    row(pick("ten_nodibazar", "analyst"), "Security Analyst", t("ten_nodibazar"), "Investigates and requests actions. Cannot approve."),
+    row(pick("ten_nodibazar", "approver"), "Approver", t("ten_nodibazar"), "Approves or rejects proposed actions."),
+    row(pick("ten_nodibazar", "auditor"), "Auditor", t("ten_nodibazar"), "Read-only audit log and reports."),
+    row(pick("ten_harbourline", "approver"), "Approver (bank)", t("ten_harbourline"), "Two approvers required for high-impact actions."),
+  ];
+}

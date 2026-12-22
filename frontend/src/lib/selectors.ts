@@ -67,8 +67,8 @@ export function postureScore(db: Db, tenantId: string) {
   const parts = [
     { label: "Open critical incidents", count: sev.critical, weight: 9 },
     { label: "Open high incidents", count: sev.high, weight: 4 },
-    { label: "Open critical vulnerabilities", count: vulns.filter((v) => v.severity === "critical").length, weight: 2.5 },
-    { label: "Open high vulnerabilities", count: vulns.filter((v) => v.severity === "high").length, weight: 0.8 },
+    { label: "Open critical vulnerabilities", count: vulns.filter((v) => v.severity === "critical").length, weight: 1.5 },
+    { label: "Open high vulnerabilities", count: vulns.filter((v) => v.severity === "high").length, weight: 0.5 },
     { label: "Integrations not healthy", count: degraded, weight: 3 },
     { label: "Approvals waiting", count: pending, weight: 1 },
   ].map((p) => ({ ...p, penalty: Math.round(p.count * p.weight * 10) / 10 }));

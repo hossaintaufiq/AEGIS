@@ -171,7 +171,7 @@ export function generateTenant(p: Profile): Db {
     const tplKey = i < p.scripted.length ? p.scripted[i] : p.rich && FORCED[i] ? FORCED[i] : generic;
     const tpl = TEMPLATES[tplKey];
     const status: IncidentStatus = i < STATUS_BY_INDEX.length && i < N ? STATUS_BY_INDEX[i] : i % 7 === 3 ? "false_positive" : "resolved";
-    const created = i < 8 ? 35 + i * 90 + rng.int(0, 40) : 900 + Math.floor((i - 8) * (41000 / Math.max(1, N - 8))) + rng.int(0, 200);
+    const created = i < 4 ? 35 + i * 90 + rng.int(0, 40) : i < 8 ? 800 + (i - 4) * 700 + rng.int(0, 120) : 900 + Math.floor((i - 8) * (41000 / Math.max(1, N - 8))) + rng.int(0, 200);
     const createdAt = minsAgo(created);
     const pool = status === "awaiting_approval" && highAssets.length ? highAssets : assets;
     const asset = tplKey === "privilege_escalation" && status === "awaiting_approval" ? (assets.find((a) => a.criticality === "critical") ?? rng.pick(pool)) : rng.pick(pool);

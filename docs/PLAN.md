@@ -24,10 +24,10 @@ src/config/                 brand, agents, navigation, plans
 Status key: [x] done, [~] partial, [ ] not started.
 
 1. [x] Inspect repo, write PLAN / SCREENS / DECISIONS
-2. [ ] Design tokens, UI primitives, both shells, navigation
-3. [ ] Domain schemas, seed data, services, selectors, permissions, isolation tests
-4. [ ] Login, MFA, roles, route protection, support access
-5. [ ] Client: overview, incidents, incident detail, approvals
+2. [x] Design tokens, UI primitives, both shells, navigation (verified in browser, dark theme; light theme tokens defined, visual check pending)
+3. [x] Domain schemas, seed data, services, selectors, permissions, isolation tests (31 Vitest tests passing; API_CONTRACT.md still to write)
+4. [~] Login, MFA, roles, route protection, support access (login/MFA/SSO/forgot/guards/cross-tenant audit done; support-session start UI is in the admin client detail, phase 8)
+5. [x] Client: overview, incidents, incident detail, approvals
 6. [ ] Simulation engine and four scenarios
 7. [ ] Remaining client screens
 8. [ ] Super Admin portal
@@ -37,4 +37,4 @@ Status key: [x] done, [~] partial, [ ] not started.
 12. [ ] Final audit against "Done means"
 
 ## Next
-Phase 2.
+Phase 6 (simulation engine), then 7 (remaining client screens).
