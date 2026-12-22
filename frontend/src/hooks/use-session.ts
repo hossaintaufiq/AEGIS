@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useSyncExternalStore } from "react";
-import type { TenantContext } from "@/domain/context";
+import type { AdminContext, TenantContext } from "@/domain/context";
 import { useApp } from "@/stores/app-store";
 
 const noop = () => () => {};
@@ -22,4 +22,10 @@ export function useTenantCtx(): TenantContext | null {
     if (!session?.tenantId) return null;
     return { tenantId: session.tenantId, userId: session.userId, role: session.role, ...(session.supportSessionId ? { supportSessionId: session.supportSessionId } : {}) };
   }, [session]);
+}
+
+/** Context for admin-portal services. Null unless signed in as platform staff outside a support session. */
+export function useAdminCtx(): AdminContext | null {
+  const session = useApp((s) => s.session);
+  return useMemo(() => (session && (session.role === "super_admin" || session.role === "platform_support") && !session.supportSessionId ? { userId: session.userId, role: session.role } : null), [session]);
 }

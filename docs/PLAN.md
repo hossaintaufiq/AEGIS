@@ -29,12 +29,12 @@ Status key: [x] done, [~] partial, [ ] not started.
 4. [~] Login, MFA, roles, route protection, support access (login/MFA/SSO/forgot/guards/cross-tenant audit done; support-session start UI is in the admin client detail, phase 8)
 5. [x] Client: overview, incidents, incident detail, approvals
 6. [x] Simulation engine and four scenarios (7 Vitest tests; full browser run verified)
-7. [ ] Remaining client screens
-8. [ ] Super Admin portal
-9. [ ] Integrations, onboarding, policies, reports
+7. [x] Remaining client screens (branches feat/client-investigation-screens, feat/client-governance-screens)
+8. [x] Super Admin portal (all 12 admin screens, support sessions, isolation probe; 45 tests)
+9. [x] Integrations, onboarding, policies, reports (delivered with the governance module)
 10. [ ] Guided demo, reset, command palette, notifications
 11. [ ] Accessibility, responsive, performance, polish
 12. [ ] Final audit against "Done means"
 
 ## Next
-Phase 6 (simulation engine), then 7 (remaining client screens).
+Phase 10 (command palette, guided demo), 11 (accessibility, responsive, light-theme check), 12 (Playwright, README, API contract, final audit).

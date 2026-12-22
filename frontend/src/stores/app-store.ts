@@ -26,6 +26,9 @@ export interface Toast {
 
 export type Theme = "dark" | "light";
 
+export interface PlatformSettings { requireMfa: boolean; maxSupportMinutes: 15 | 30 | 60; sessionTimeoutMin: number; reasonRequired: boolean }
+export const DEFAULT_PLATFORM: PlatformSettings = { requireMfa: true, maxSupportMinutes: 60, sessionTimeoutMin: 30, reasonRequired: true };
+
 export interface AppState {
   db: Db;
   /** Bumped on every mutation so service hooks refetch. */
@@ -39,6 +42,7 @@ export interface AppState {
   sim: SimState | null;
   guided: { active: boolean; step: number };
   paletteOpen: boolean;
+  platform: PlatformSettings;
 
   bump: () => void;
   setSession: (s: Session | null) => void;
@@ -50,6 +54,7 @@ export interface AppState {
   setSim: (s: SimState | null) => void;
   setGuided: (g: { active: boolean; step: number }) => void;
   setPalette: (open: boolean) => void;
+  setPlatform: (p: Partial<PlatformSettings>) => void;
   resetAll: () => void;
   hydrate: () => void;
 }
@@ -68,6 +73,7 @@ export const useApp = create<AppState>((set, get) => ({
   sim: null,
   guided: { active: false, step: 0 },
   paletteOpen: false,
+  platform: DEFAULT_PLATFORM,
 
   bump: () => set((s) => ({ dbVersion: s.dbVersion + 1 })),
   setSession: (session) => set({ session }),
@@ -82,11 +88,12 @@ export const useApp = create<AppState>((set, get) => ({
   setSim: (sim) => set({ sim }),
   setGuided: (guided) => set({ guided }),
   setPalette: (paletteOpen) => set({ paletteOpen }),
+  setPlatform: (p) => set((s) => ({ platform: { ...s.platform, ...p } })),
 
   /** Full reset: dataset, clock, simulation and session return to a clean state. Theme is kept. */
   resetAll: () => {
     if (typeof window !== "undefined") window.localStorage.removeItem(STORAGE_KEY);
-    set((s) => ({ db: buildDb(), dbVersion: s.dbVersion + 1, clock: DEMO_NOW, session: null, pendingMfaUserId: null, sim: null, guided: { active: false, step: 0 }, toasts: [] }));
+    set((s) => ({ db: buildDb(), dbVersion: s.dbVersion + 1, clock: DEMO_NOW, platform: DEFAULT_PLATFORM, session: null, pendingMfaUserId: null, sim: null, guided: { active: false, step: 0 }, toasts: [] }));
   },
 
   /** Reads persisted state if the version matches. Any problem falls back silently to a clean seed. */
@@ -95,9 +102,9 @@ export const useApp = create<AppState>((set, get) => ({
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
       if (raw) {
-        const parsed = JSON.parse(raw) as { v: number; db: Db; clock: string; session: Session | null; theme: Theme; sim: SimState | null };
+        const parsed = JSON.parse(raw) as { v: number; db: Db; clock: string; session: Session | null; theme: Theme; sim: SimState | null; platform?: PlatformSettings };
         if (parsed.v === STORAGE_VERSION && parsed.db && Array.isArray(parsed.db.tenants)) {
-          set({ db: parsed.db, clock: parsed.clock, session: parsed.session, theme: parsed.theme, sim: parsed.sim, dbVersion: get().dbVersion + 1 });
+          set({ db: parsed.db, clock: parsed.clock, session: parsed.session, theme: parsed.theme, sim: parsed.sim, platform: parsed.platform ?? DEFAULT_PLATFORM, dbVersion: get().dbVersion + 1 });
         } else {
           window.localStorage.removeItem(STORAGE_KEY);
         }
@@ -112,7 +119,7 @@ export const useApp = create<AppState>((set, get) => ({
 export function persistNow(): void {
   try {
     const s = useApp.getState();
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ v: STORAGE_VERSION, db: s.db, clock: s.clock, session: s.session, theme: s.theme, sim: s.sim }));
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ v: STORAGE_VERSION, db: s.db, clock: s.clock, session: s.session, theme: s.theme, sim: s.sim, platform: s.platform }));
   } catch {
     /* quota or privacy mode: keep working in memory */
   }
