@@ -21,6 +21,7 @@ import { Menu, MenuContent, MenuItem, MenuLabel, MenuSeparator, MenuTrigger } fr
 import { Kbd } from "@/components/ui/primitives";
 import { cn } from "@/lib/utils";
 import { fmtClock } from "@/lib/format";
+import { SimRunner } from "@/features/simulation/sim-runner";
 
 export function DemoLabel({ className }: { className?: string }) {
   return (
@@ -220,6 +221,7 @@ export function Shell({ kind, slug, name, children }: { kind: "admin" | "client"
         </div>
       )}
       <div className="flex min-w-0 flex-1 flex-col">
+        <SimRunner />
         <SupportBanner />
         <header className="sticky top-0 z-30 flex flex-wrap items-center gap-2 border-b border-line bg-bg/90 px-4 py-2.5 backdrop-blur">
           <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Open menu" onClick={() => setMobile(true)}><MenuIcon className="size-5" /></Button>

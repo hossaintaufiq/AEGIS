@@ -28,7 +28,7 @@ Status key: [x] done, [~] partial, [ ] not started.
 3. [x] Domain schemas, seed data, services, selectors, permissions, isolation tests (31 Vitest tests passing; API_CONTRACT.md still to write)
 4. [~] Login, MFA, roles, route protection, support access (login/MFA/SSO/forgot/guards/cross-tenant audit done; support-session start UI is in the admin client detail, phase 8)
 5. [x] Client: overview, incidents, incident detail, approvals
-6. [ ] Simulation engine and four scenarios
+6. [x] Simulation engine and four scenarios (7 Vitest tests; full browser run verified)
 7. [ ] Remaining client screens
 8. [ ] Super Admin portal
 9. [ ] Integrations, onboarding, policies, reports
