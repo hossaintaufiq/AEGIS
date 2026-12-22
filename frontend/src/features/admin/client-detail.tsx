@@ -66,7 +66,8 @@ export function ClientDetail({ id }: { id: string }) {
       </div>
       <div className="mt-4 grid gap-4 lg:grid-cols-3">
         <Card><CardHeader title="Account" /><dl className="space-y-2 p-4 text-sm">{[["Deployment", t.deployment.replace("_", " ")], ["Region", t.region], ["Created", fmtDate(t.createdAt)], ["Renews", fmtDate(t.renewalAt)], ["Client admins", data.admins.map((a) => a.name).join(", ") || "None"]].map(([k, v]) => <div key={k}><dt className="text-xs text-dim">{k}</dt><dd className="capitalize">{v}</dd></div>)}
-          {can(ctx.role, "admin.clients.plan") && <div><Label htmlFor="plan">Plan</Label><Select id="plan" value={t.plan} disabled={busy} onChange={(e) => run(() => adminService.setPlan(ctx, t.id, e.target.value as PlanId), "Plan changed.")}><option value="trial">Trial</option><option value="growth">Growth</option><option value="enterprise">Enterprise</option></Select></div>}</dl></Card>
+</dl>
+          {can(ctx.role, "admin.clients.plan") && <div className="px-4 pb-4"><Label htmlFor="plan">Plan</Label><Select id="plan" value={t.plan} disabled={busy} onChange={(e) => run(() => adminService.setPlan(ctx, t.id, e.target.value as PlanId), "Plan changed.")}><option value="trial">Trial</option><option value="growth">Growth</option><option value="enterprise">Enterprise</option></Select></div>}</Card>
         <Card><CardHeader title="Feature flags" /><ul className="divide-y divide-line">{Object.entries(FLAGS).map(([k, l]) => <li key={k} className="flex items-center justify-between px-4 py-2.5 text-sm"><span>{l}</span><Switch checked={!!t.featureFlags[k]} disabled={!can(ctx.role, "admin.clients.plan") || busy} aria-label={l} onCheckedChange={(v) => run(() => adminService.setFlag(ctx, t.id, k, v), "Flag updated.")} /></li>)}</ul></Card>
         <Card><CardHeader title="Invoices" /><ul className="divide-y divide-line">{data.invoices.length === 0 && <li className="p-4 text-sm text-muted">No invoices.</li>}{data.invoices.map((i) => <li key={i.id} className="flex items-center gap-2 px-4 py-2.5 text-sm"><span className="flex-1">{i.period}</span><span className="tabular">{fmtUsd(i.amount)}</span><Badge tone={i.status === "paid" ? "ok" : i.status === "open" ? "warn" : "crit"}>{i.status}</Badge></li>)}</ul></Card>
       </div>
@@ -127,7 +128,7 @@ export function NewClient() {
             {step < 3 ? <Button type="button" variant="primary" onClick={next}>Continue</Button> : <Button type="submit" variant="primary" loading={busy}>Create client</Button>}</div>
         </form>
       </Card>
-      <p className="mt-3 text-xs text-dim">New clients start in onboarding with no data. <Link href="/admin/clients" className="text-accent hover:underline">Back to clients</Link></p>
+      <p className="mt-3 text-xs text-dim">New clients start in onboarding with no data. <Link href="/admin/clients" className="text-accent underline underline-offset-2">Back to clients</Link></p>
     </>
   );
 }

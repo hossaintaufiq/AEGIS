@@ -12,7 +12,7 @@ const button = cva(
         primary: "bg-accent text-accent-fg hover:brightness-110",
         secondary: "border border-line-strong bg-raised text-fg hover:bg-line",
         ghost: "text-muted hover:bg-raised hover:text-fg",
-        danger: "bg-crit text-white hover:brightness-110",
+        danger: "bg-crit text-bg hover:brightness-110",
         outline: "border border-line-strong text-fg hover:bg-raised",
       },
       size: { sm: "h-8 px-3", md: "h-9 px-4", lg: "h-11 px-6 text-base", icon: "size-9" },

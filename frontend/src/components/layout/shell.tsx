@@ -158,10 +158,10 @@ function AccountMenu() {
   return (
     <Menu>
       <MenuTrigger asChild>
-        <button className="flex items-center gap-2 rounded-lg border border-line px-2.5 py-1.5 text-left hover:bg-raised" aria-label="Account and demo switcher">
-          <span className="grid size-7 place-items-center rounded-full bg-accent-soft text-xs font-semibold text-accent">{user.name.split(" ").map((p) => p[0]).slice(0, 2).join("")}</span>
+        <button className="flex items-center gap-2 rounded-lg border border-line px-2.5 py-1.5 text-left hover:bg-raised">
+          <span aria-hidden className="grid size-7 place-items-center rounded-full bg-accent-soft text-xs font-semibold text-accent">{user.name.split(" ").map((p) => p[0]).slice(0, 2).join("")}</span>
           <span className="hidden leading-tight sm:block"><span className="block max-w-32 truncate text-sm font-medium">{user.name}</span><span className="block text-[11px] text-muted">{session.supportSessionId ? "Support session" : ROLE_LABEL[user.role]}</span></span>
-          <ChevronsUpDown className="size-3.5 text-dim" aria-hidden />
+          <ChevronsUpDown className="size-3.5 text-dim" aria-hidden /><span className="sr-only">, account and demo switcher</span>
         </button>
       </MenuTrigger>
       <MenuContent className="w-72">
@@ -225,7 +225,7 @@ export function Shell({ kind, slug, name, children }: { kind: "admin" | "client"
         <SupportBanner />
         <header className="sticky top-0 z-30 flex flex-wrap items-center gap-2 border-b border-line bg-bg/90 px-4 py-2.5 backdrop-blur">
           <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Open menu" onClick={() => setMobile(true)}><MenuIcon className="size-5" /></Button>
-          <button onClick={() => setPalette(true)} className="flex h-9 min-w-0 max-w-sm flex-1 items-center gap-2 rounded-md border border-line-strong bg-surface px-3 text-sm text-dim hover:text-fg" aria-label="Open command palette">
+          <button onClick={() => setPalette(true)} className="flex h-9 min-w-0 max-w-sm flex-1 items-center gap-2 rounded-md border border-line-strong bg-surface px-3 text-sm text-dim hover:text-fg" aria-label="Search or jump to... Ctrl K">
             <Search className="size-4" aria-hidden /><span className="flex-1 truncate text-left">Search or jump to...</span><Kbd>Ctrl K</Kbd>
           </button>
           <div className="ml-auto flex items-center gap-1.5">

@@ -33,8 +33,8 @@ Status key: [x] done, [~] partial, [ ] not started.
 8. [x] Super Admin portal (all 12 admin screens, support sessions, isolation probe; 45 tests)
 9. [x] Integrations, onboarding, policies, reports (delivered with the governance module)
 10. [x] Guided demo, reset, command palette, notifications
-11. [ ] Accessibility, responsive, performance, polish
-12. [ ] Final audit against "Done means"
+11. [x] Accessibility (axe-core in Playwright, both themes), polish; responsive checked lightly (see README known limits)
+12. [x] README, API contract, Playwright suite, screenshots, final verification
 
 ## Next
 Phase 10 (command palette, guided demo), 11 (accessibility, responsive, light-theme check), 12 (Playwright, README, API contract, final audit).
