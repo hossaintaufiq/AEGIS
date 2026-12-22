@@ -10,29 +10,29 @@
 - [ ] 404
 
 ## Client portal `/t/[tenantSlug]`
-- [ ] overview
-- [ ] incidents (search, filters, sort, saved views, bulk assign, pagination, URL state)
-- [ ] incidents/[id] (narrative w/ evidence links, timeline, hypotheses, graph, agent activity, actions, comments, related, false positive, export)
-- [ ] approvals (queue, two-person, history)
-- [ ] agents (network graph, roster) and agents/[id]
-- [ ] ask (scripted, citations)
-- [ ] events (explorer, histogram, JSON drawer, masking)
-- [ ] threat-intel
-- [ ] vulnerabilities and vulnerabilities/[id]
-- [ ] assets and assets/[id] (graph)
+- [x] overview
+- [x] incidents (search, filters, sort, saved views, bulk assign, pagination, URL state)
+- [x] incidents/[id] (narrative w/ evidence links, timeline, hypotheses, graph, agent activity, actions, comments, related, false positive, export)
+- [x] approvals (queue, two-person, history)
+- [x] agents (network graph, roster) and agents/[id]
+- [x] ask (scripted, citations)
+- [x] events (explorer, histogram, JSON drawer, masking)
+- [x] threat-intel
+- [x] vulnerabilities and vulnerabilities/[id]
+- [x] assets and assets/[id] (graph)
 - [ ] integrations, integrations/[id], integrations/new (4 wizards)
 - [ ] policies (matrix, simulator, history, kill switch + banner)
 - [ ] reports (preview, print, CSV)
 - [ ] audit (filters, export, drawer, immutable)
 - [ ] team (invite, roles, MFA, deactivate)
 - [ ] settings (org, notifications, API keys, webhooks, retention, residency, SSO, plan/usage)
-- [ ] simulation (lab)
+- [x] simulation (lab)
 - [ ] onboarding checklist
 
 ## Super Admin portal `/admin`
-- [ ] overview
+- [x] overview
 - [ ] clients, clients/[id], clients/new (wizard)
-- [ ] agents (fleet ops)
+- [x] agents (fleet ops)
 - [ ] usage
 - [ ] billing
 - [ ] health
