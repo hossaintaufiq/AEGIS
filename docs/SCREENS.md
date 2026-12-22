@@ -1,0 +1,50 @@
+# Screens checklist
+
+[x] exists, works, and was verified in a browser. Every data view must also have loading, empty, error and no-permission states.
+
+## Auth and system
+- [ ] /login (email+password, show/hide, SSO simulated, forgot, demo accounts panel, errors)
+- [ ] /mfa (any six digits pass, stated on page)
+- [ ] /forgot-password
+- [ ] /session-expired, /denied (cross-tenant, wrong role)
+- [ ] 404
+
+## Client portal `/t/[tenantSlug]`
+- [ ] overview
+- [ ] incidents (search, filters, sort, saved views, bulk assign, pagination, URL state)
+- [ ] incidents/[id] (narrative w/ evidence links, timeline, hypotheses, graph, agent activity, actions, comments, related, false positive, export)
+- [ ] approvals (queue, two-person, history)
+- [ ] agents (network graph, roster) and agents/[id]
+- [ ] ask (scripted, citations)
+- [ ] events (explorer, histogram, JSON drawer, masking)
+- [ ] threat-intel
+- [ ] vulnerabilities and vulnerabilities/[id]
+- [ ] assets and assets/[id] (graph)
+- [ ] integrations, integrations/[id], integrations/new (4 wizards)
+- [ ] policies (matrix, simulator, history, kill switch + banner)
+- [ ] reports (preview, print, CSV)
+- [ ] audit (filters, export, drawer, immutable)
+- [ ] team (invite, roles, MFA, deactivate)
+- [ ] settings (org, notifications, API keys, webhooks, retention, residency, SSO, plan/usage)
+- [ ] simulation (lab)
+- [ ] onboarding checklist
+
+## Super Admin portal `/admin`
+- [ ] overview
+- [ ] clients, clients/[id], clients/new (wizard)
+- [ ] agents (fleet ops)
+- [ ] usage
+- [ ] billing
+- [ ] health
+- [ ] templates
+- [ ] isolation
+- [ ] audit
+- [ ] team
+- [ ] settings
+- [ ] support access banner / session flow
+
+## Cross-cutting
+- [ ] command palette (Ctrl/Cmd+K), notifications, breadcrumbs, user menu
+- [ ] dark and light themes
+- [ ] guided demo (Ctrl/Cmd+Shift+D), role/tenant switcher, full reset
+- [ ] demo-environment label visible in both portals and on login

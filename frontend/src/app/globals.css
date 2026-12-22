@@ -1,134 +1,102 @@
 @import "tailwindcss";
 
+/* Semantic tokens. Components use these names only, never raw colours, so both themes stay in step. */
 @theme inline {
-  --color-base: #080c14;
-  --color-panel: #0d1421;
-  --color-raised: #111b2b;
-  --color-line: #1d2b3d;
-  --color-accent: #39b8ff;
-  --color-violet: #7c6cff;
-  --color-ok: #21c98b;
-  --color-warn: #f5b942;
-  --color-crit: #ff5364;
-  --color-high: #ff8a4c;
-  --color-fg: #edf4fc;
-  --color-muted: #91a2b8;
-  --color-dim: #5d6f86;
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-dim: var(--dim);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-crit: var(--crit);
+  --color-crit-soft: var(--crit-soft);
+  --color-high: var(--high);
+  --color-high-soft: var(--high-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 :root {
   color-scheme: dark;
+  --bg: #080c14;
+  --surface: #0d1421;
+  --raised: #131d2e;
+  --line: #1f2d42;
+  --line-strong: #2d405c;
+  --fg: #eef4fb;
+  --muted: #a3b2c6;
+  --dim: #7d8ea5;
+  --accent: #4cc0ff;
+  --accent-fg: #04121f;
+  --accent-soft: rgba(76, 192, 255, 0.14);
+  --ok: #34d399;
+  --ok-soft: rgba(52, 211, 153, 0.14);
+  --warn: #f6c343;
+  --warn-soft: rgba(246, 195, 67, 0.14);
+  --crit: #ff6b78;
+  --crit-soft: rgba(255, 107, 120, 0.15);
+  --high: #ff9a5c;
+  --high-soft: rgba(255, 154, 92, 0.15);
+  --info: #9d8bff;
+  --info-soft: rgba(157, 139, 255, 0.16);
 }
 
-html,
-body {
-  height: 100%;
+.light {
+  color-scheme: light;
+  --bg: #f4f6fa;
+  --surface: #ffffff;
+  --raised: #f0f3f8;
+  --line: #dce3ed;
+  --line-strong: #bcc7d6;
+  --fg: #0e1726;
+  --muted: #4a5a70;
+  --dim: #5f6f85;
+  --accent: #0a62a8;
+  --accent-fg: #ffffff;
+  --accent-soft: rgba(10, 98, 168, 0.1);
+  --ok: #0a7a52;
+  --ok-soft: rgba(10, 122, 82, 0.12);
+  --warn: #8a5a00;
+  --warn-soft: rgba(176, 120, 0, 0.14);
+  --crit: #b3202f;
+  --crit-soft: rgba(179, 32, 47, 0.1);
+  --high: #b04a0a;
+  --high-soft: rgba(176, 74, 10, 0.11);
+  --info: #5a45d6;
+  --info-soft: rgba(90, 69, 214, 0.1);
 }
 
+* { border-color: var(--line); }
+html, body { height: 100%; }
 body {
-  background: #080c14;
-  color: #edf4fc;
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
-  font-size: 13px;
-  line-height: 1.45;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
+::selection { background: var(--accent-soft); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.tabular { font-variant-numeric: tabular-nums; }
+.scroll-thin { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
 
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(900px 500px at 85% -10%, rgba(57, 184, 255, 0.07), transparent 60%),
-    radial-gradient(700px 500px at 0% 100%, rgba(124, 108, 255, 0.05), transparent 60%);
-  z-index: 0;
-}
-
-::selection {
-  background: rgba(57, 184, 255, 0.3);
-}
-
-* {
-  scrollbar-width: thin;
-  scrollbar-color: #1d2b3d transparent;
-}
-
-:focus-visible {
-  outline: 2px solid #39b8ff;
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-
-.tabular {
-  font-variant-numeric: tabular-nums;
-}
-
-@keyframes flow {
-  to {
-    stroke-dashoffset: -24;
-  }
-}
-@keyframes pulse-ring {
-  0% {
-    transform: scale(0.9);
-    opacity: 0.55;
-  }
-  100% {
-    transform: scale(1.7);
-    opacity: 0;
-  }
-}
-@keyframes row-in {
-  from {
-    opacity: 0;
-    transform: translateY(-6px);
-    background: rgba(57, 184, 255, 0.1);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes shimmer {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
-  }
-}
-
-.flow-line {
-  stroke-dasharray: 4 8;
-  animation: flow 1.4s linear infinite;
-}
-.pulse-ring {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: pulse-ring 2.4s ease-out infinite;
-}
-.row-in {
-  animation: row-in 0.6s ease-out;
-}
-.skeleton {
-  background: linear-gradient(90deg, #111b2b 25%, #17243a 50%, #111b2b 75%);
-  background-size: 200% 100%;
-  animation: shimmer 1.6s infinite;
-}
+@keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.pulse-dot { animation: pulse-dot 1.8s ease-in-out infinite; }
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.skeleton { background: linear-gradient(90deg, var(--raised) 25%, var(--line) 50%, var(--raised) 75%); background-size: 200% 100%; animation: shimmer 1.6s linear infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-  .flow-line,
-  .pulse-ring,
-  .row-in,
-  .skeleton {
-    animation: none;
-  }
-}
-.reduce-motion .flow-line,
-.reduce-motion .pulse-ring,
-.reduce-motion .row-in {
-  animation: none;
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
 }
