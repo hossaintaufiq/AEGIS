@@ -6,8 +6,8 @@
 - [ ] /login (email+password, show/hide, SSO simulated, forgot, demo accounts panel, errors)
 - [ ] /mfa (any six digits pass, stated on page)
 - [ ] /forgot-password
-- [ ] /session-expired, /denied (cross-tenant, wrong role)
-- [ ] 404
+- [x] /session-expired, /denied (cross-tenant, wrong role)
+- [x] 404
 
 ## Client portal `/t/[tenantSlug]`
 - [x] overview
@@ -44,7 +44,7 @@
 - [ ] support access banner / session flow
 
 ## Cross-cutting
-- [ ] command palette (Ctrl/Cmd+K), notifications, breadcrumbs, user menu
-- [ ] dark and light themes
-- [ ] guided demo (Ctrl/Cmd+Shift+D), role/tenant switcher, full reset
+- [x] command palette (Ctrl/Cmd+K), notifications, breadcrumbs, user menu
+- [x] dark and light themes
+- [x] guided demo (Ctrl/Cmd+Shift+D), role/tenant switcher, full reset
 - [x] demo-environment label visible in both portals and on login

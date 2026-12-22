@@ -32,7 +32,7 @@ Status key: [x] done, [~] partial, [ ] not started.
 7. [x] Remaining client screens (branches feat/client-investigation-screens, feat/client-governance-screens)
 8. [x] Super Admin portal (all 12 admin screens, support sessions, isolation probe; 45 tests)
 9. [x] Integrations, onboarding, policies, reports (delivered with the governance module)
-10. [ ] Guided demo, reset, command palette, notifications
+10. [x] Guided demo, reset, command palette, notifications
 11. [ ] Accessibility, responsive, performance, polish
 12. [ ] Final audit against "Done means"
 
