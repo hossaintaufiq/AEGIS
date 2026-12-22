@@ -46,7 +46,7 @@ export function ActionCard({ action, incidentHref, incidentTitle, minutesLeft }:
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
           <p className="text-sm font-semibold">{ACTION_LABEL[action.kind]}<span className="font-normal text-muted"> on </span><span className="font-mono text-[13px]">{action.target}</span></p>
-          {incidentHref && <p className="mt-0.5 text-xs text-muted">For <Link href={incidentHref} className="text-accent hover:underline">{action.incidentId}</Link>{incidentTitle ? `: ${incidentTitle}` : ""}</p>}
+          {incidentHref && <p className="mt-0.5 text-xs text-muted">For <Link href={incidentHref} className="text-accent underline underline-offset-2">{action.incidentId}</Link>{incidentTitle ? `: ${incidentTitle}` : ""}</p>}
         </div>
         <div className="flex flex-wrap items-center gap-1.5"><Badge tone={RISK_TONE[action.risk]}>{action.risk} risk</Badge><ActionStatusBadge status={action.status} /></div>
       </div>

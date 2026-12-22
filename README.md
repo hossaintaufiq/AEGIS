@@ -1,188 +1,147 @@
 # AEGIS
 
-**Autonomous AI Cyber Defense Platform**
+**Autonomous AI cyber defense, with a person always in control.**
 
-> *Intelligent Defense. Coordinated Response. Autonomous Security.*
+AEGIS is a platform concept in which a team of specialized AI agents watches a company's environment, investigates suspicious activity, explains what it found in plain language, and proposes a response. Nothing destructive happens until a person approves it, and every step is on an audit trail that cannot be edited.
 
-AEGIS is a security operations platform concept in which a team of specialized AI agents continuously monitors infrastructure, discovers vulnerabilities, investigates suspicious behavior and coordinates defensive responses, with a human approving anything sensitive.
+This repository holds the **investor-demo frontend**: a complete multi-tenant product experience with no backend. Everything you see is generated deterministically in the browser, and all people, companies, domains and IP addresses are fictional.
 
-This repository currently contains the **investor-demo frontend**: an interactive enterprise command center that shows how AEGIS is intended to work.
-
-> **Everything in this demo is simulated.** All telemetry, assets, agents, vulnerabilities, indicators and defensive actions are fictional and produced by a deterministic in-browser simulation engine. No real scans run, no real infrastructure is connected, and no real AI agents are operating. Simulated data is labelled as such throughout the UI.
+> **Demo environment: simulated data.** No real scans, agents, integrations or defensive actions exist. A banner says so on every screen, in both portals and on the login page.
 
 ---
 
-## Project goal
+## What is in the demo
 
-Security teams today work across disconnected tools: one for detection, another for asset inventory, another for vulnerability scanning, another for response. Analysts stitch the picture together by hand, under time pressure.
+Two portals, one codebase.
 
-The goal of AEGIS is to replace that patchwork with **one coordinated system**:
-
-1. **Continuous security awareness.** Know what assets exist, how they depend on each other, and how they behave.
-2. **Multi-agent intelligence.** Specialist agents (detection, discovery, vulnerability analysis, investigation, response, verification, threat intelligence) each own a job and hand work to each other, orchestrated by a central command agent.
-3. **Real-time threat detection.** Turn raw telemetry into scored, categorized security events.
-4. **Coordinated incident investigation.** Correlate evidence across sources into a single timeline with stated confidence.
-5. **Policy-controlled automated defense.** Agents propose containment with risk, blast radius and rollback. Sensitive actions require explicit human approval.
-6. **Complete operational transparency.** Every agent activity, decision and approval is recorded in an audit trail.
-
-### What this demo is for
-
-The frontend exists to let an investor, a technical evaluator or an early customer understand, within about a minute, that AEGIS:
-
-- **understands the security environment** (inventory, dependencies, posture, risk),
-- **coordinates multiple specialized AI agents**, and
-- **moves from detection to investigation to controlled defense**, with a human in the loop.
-
-It is a product and UX prototype, not a working security product. See [Limitations](#limitations).
-
----
-
-## The agent roster
-
-| Agent | Role | Responsibility |
+| Portal | Address | Who uses it |
 | --- | --- | --- |
-| **AEGIS Command** | Orchestrator | Coordinates specialists, assigns work, owns the response plan |
-| **Sentinel** | Threat Detection | Inspects telemetry and raises security events |
-| **Pathfinder** | Asset Discovery | Maintains inventory and the dependency graph |
-| **VulnCore** | Vulnerability Analysis | Scores weaknesses and proposes remediation |
-| **Investigator** | Incident Investigation | Correlates evidence and builds incident timelines |
-| **Guardian** | Defensive Response | Proposes policy-controlled containment actions |
-| **Recovery** | Remediation Verification | Verifies fixes and confirms a return to a safe state |
-| **Oracle** | Threat Intelligence | Enriches findings with threat context and indicators |
+| **Client portal** | `/t/<client>` | A company's security team: Client Admin, Security Analyst, Approver, Auditor |
+| **Super Admin portal** | `/admin` | AEGIS staff: Super Admin, Platform Support |
 
-Each agent has an operational state (Operational, Analyzing, Investigating, Responding, Idle, Degraded), a current task, a confidence indicator, a workload figure, permissions, task history and a log of communication with other agents.
+**Eight fictional clients.** Three have rich data (Nodibazar, e-commerce; Harbourline Bank, which requires two approvers for high-impact actions; Tessaly Cloud, SaaS). Five show other lifecycle states: trial, onboarding, degraded integration, overdue invoice, suspended.
 
----
+**Client portal screens:** overview with an explained posture score, incidents (list and detail with cited evidence, competing hypotheses and "what we don't know"), approvals, Ask AEGIS (cited answers), events, threat intelligence, vulnerabilities, assets (list and dependency graph), AI agents (network and detail), simulation lab, integrations (with a connection wizard), policies (approval rules and kill switch), reports, audit log (with CSV export), team, settings (API keys shown once, webhooks, retention), and an onboarding checklist.
 
-## Features
+**Super Admin screens:** platform overview, clients (list, detail, four-step create wizard), agent operations, usage, billing, platform health, templates, **tenant isolation probe**, platform audit, platform team, platform settings.
 
-### Pages
+**Cross-cutting:** command palette (`Ctrl/Cmd+K`), guided investor tour (`Ctrl/Cmd+Shift+D`), notifications, dark and light themes, URL-persisted filters, role and tenant switcher, full demo reset, 404 / error / session-ended pages.
 
-| Page | What it shows |
-| --- | --- |
-| **Overview** | Security Operations Center: six metric cards (each with tooltip and trend), live threat feed with filtering, search, sorting and pause/resume, priority incidents, agent coordination panel, detection timeline |
-| **Threat Intelligence** | Severity and category distribution, detection timeline, most targeted assets, recurring behavior patterns, threat indicators. Charts filter each other |
-| **AI Agent Network** | Node-based coordination map of all agents, agent cards, detail drawer with permissions, task history and inter-agent communication, demo-only agent actions |
-| **Incidents** | Sortable, filterable incident table. Drawer with overview, timeline, evidence, affected assets, involved agents, findings, recommended response, approval state and audit history |
-| **Vulnerability Center** | Summary stats and remediation progress, filterable table, detail drawer (description, components, impact, remediation, verification) |
-| **Infrastructure** | Asset inventory with health, risk and posture, an interactive dependency map, asset detail drawer |
-| **Activity & Audit Logs** | Searchable, filterable record of agent activity, user actions, security events, configuration changes, approvals and responses |
-| **Security Simulation** | Three replayable, scripted scenarios (below) |
-| **Integrations** | What a client provides (cloud, identity, logs, SDK, security tools), the onboarding trust ladder, approval-gated action permissions and the paperwork checklist. See [`docs/CLIENT-INTEGRATION.md`](docs/CLIENT-INTEGRATION.md) |
-| **Settings** | Environment label, telemetry stream, notification and motion preferences, reset demo data |
+## The ideas worth showing
 
-The shell includes a collapsible sidebar, breadcrumbs, global search (`Ctrl K`), environment selector, notification center, system health indicator and user menu.
-
-### Security Simulation scenarios
-
-Each scenario runs the same way: introduction, agents activating, a growing investigation timeline and evidence list, Command's reasoning summary, a proposed response, an **explicit approval gate**, then an outcome and final report. Scenarios are deterministic and can be replayed.
-
-- **A. Credential Abuse.** Unusual authentication activity on `auth-service-02`, detection, investigation, recommended session revocation.
-- **B. Vulnerability Exposure.** An exposed diagnostic service on `worker-cluster-01`, discovery, assessment, proposed remediation and verification.
-- **C. Suspicious Privilege Escalation.** Privilege changes on `production-api-01`, multi-agent correlation, proposed containment.
-
-Approving or rejecting changes the shared state: the incident status, event statuses, agent states, vulnerability status (scenario B) and audit log all update, so the rest of the app stays coherent.
-
----
-
-## Client integration
-
-How a client's systems connect to AEGIS, what each input feeds, and how it flows into investigation is documented in [`docs/CLIENT-INTEGRATION.md`](docs/CLIENT-INTEGRATION.md).
-
----
-
-## Architecture
-
-```
-frontend/
-  src/
-    app/                    Next.js App Router pages
-    components/
-      layout/               Sidebar, Topbar, AppShell, logo, navigation
-      dashboard/            Metric cards, live threat feed, side panels
-      agents/               Network graph, agent card, agent drawer
-      incidents/            Incident drawer
-      charts/               Recharts wrappers
-      simulation/           Scenario picker, runner, report
-      shared/               Drawer, Modal, Popover, Tooltip, table controls, UI primitives
-    lib/
-      data/demo-data.ts     Single source of demo data
-      simulation/
-        engine.ts           The one central timer
-        event-generator.ts  Seeded, deterministic event generation
-        agent-coordinator.ts  How agents react to events
-        scenarios.ts        Scripted scenario definitions
-      utils/                Formatting, metadata, derived metrics
-    stores/aegis-store.ts   Zustand store holding the whole simulated state
-    hooks/                  Shared hooks
-    types/                  Strict TypeScript domain types
-```
-
-Design decisions:
-
-- **One simulated state.** Metrics, charts, tables and drawers all derive from the same store, so numbers agree across pages.
-- **One timer.** `engine.ts` owns the only `setInterval`. The store's `tick()` is subscribed once in the app shell and cleaned up on unmount.
-- **Deterministic by construction.** Events come from a seeded PRNG keyed by sequence number. Timestamps derive from a fixed simulation epoch and are formatted in UTC, so server and client renders match and there are no hydration mismatches.
-- **Human in the loop.** Sensitive simulated actions cannot execute without an operator decision, and every decision is written to the audit log.
-
-### Tech stack
-
-Next.js 16 (App Router), React 19, TypeScript (strict), Tailwind CSS 4, Zustand, Recharts, Framer Motion, Lucide React, Geist font.
-
-### Design language
-
-Dark-first enterprise command center. Deep navy surfaces (`#080C14`, `#0D1421`, `#111B2B`), fine `#1D2B3D` borders, a restrained cyan primary (`#39B8FF`) and violet secondary (`#7C6CFF`), with green, amber and red reserved for status and severity.
-
----
+1. **Agents propose, people decide.** Policy sets who must approve each action by type and asset criticality. The requester can never approve their own action. High-impact actions at Harbourline need two different approvers.
+2. **Strict tenant isolation.** Every service takes a tenant context. Another client's record ID looks exactly like one that doesn't exist. Opening another client's URL shows "Access denied" and writes a platform audit entry.
+3. **Staff see metadata, not data.** Super Admin sees counts, plans and health. To look inside a client they start a *support session*: reason required, 15/30/60 minutes, read-only, a countdown banner, and visible in the client's own audit log.
+4. **Explainable.** Posture score lists exactly what lowered it. Incident narratives cite evidence for every sentence. Every dashboard number is computed from the same records as the list behind it.
+5. **A kill switch** that stops every agent action immediately.
 
 ## Getting started
 
-Requirements: Node.js 20 or newer.
+Requires Node.js 20 or newer. Works fully offline.
 
 ```bash
 cd frontend
 npm install
-npm run dev
+npm run dev          # http://localhost:3000
 ```
-
-Open <http://localhost:3000>. Start with **Overview**, then **AI Agent Network**, then **Run Security Simulation**.
 
 Other commands:
 
 ```bash
-npm run build     # production build
-npm run start     # serve the production build
-npm run lint      # ESLint
-npx tsc --noEmit  # type check
+npm run check        # typecheck, lint, unit tests, production build
+npm run test         # Vitest (45 tests)
+npm run build && npm run test:e2e   # Playwright end-to-end and accessibility
+npx playwright test e2e/screenshots.spec.ts   # regenerate docs/screenshots
 ```
 
-### Suggested 60-second demo path
+Playwright uses an installed Chrome (`channel: "chrome"`) and serves the production build on port 3101.
 
-1. **Overview:** point out the live feed and that every metric is derived from the same dataset.
-2. **AI Agent Network:** show the coordination map, open an agent to show permissions and hand-offs.
-3. **Run Security Simulation:** choose Scenario C, watch the agents correlate evidence, read Command's reasoning, then approve the simulated containment.
-4. **Incidents / Activity & Audit Logs:** show the resulting incident and the recorded approval.
+### Demo accounts
+
+Password for every account: **`demo-password`**. Any six digits pass the simulated MFA step. Or use **Sign in with SSO** on the login page to skip both.
+
+| Role | Email | Lands in |
+| --- | --- | --- |
+| Super Admin | `ravi.castellan@aegis.example` | `/admin` |
+| Platform Support | `tomas.brandt@aegis.example` | `/admin` |
+| Client Admin | shown on the login page | Nodibazar |
+| Security Analyst | shown on the login page | Nodibazar |
+| Approver | shown on the login page | Nodibazar |
+| Auditor | shown on the login page | Nodibazar |
+| Approver (bank) | shown on the login page | Harbourline Bank |
+
+The login page has a "Use this account" button for each, so you never need to copy an address.
+
+## Presenter script (about 6 minutes)
+
+Shortcut: press `Ctrl/Cmd+Shift+D` for a built-in seven-step tour. Or run it by hand:
+
+1. **Login.** Point out the demo label and the role cards. Sign in as **Client Admin** with SSO.
+2. **Overview.** Open "Why the score is what it is": every point deducted is traced to a count. Click the incident number to show the list matches.
+3. **An incident.** Open the newest high-severity one. Show the narrative with its evidence chips, the competing hypotheses, and the "what we do not know" box.
+4. **Approvals.** Sign in as **Security Analyst**: there is no Approve button, only an explanation. Switch to **Approver** from the account menu and approve one. The queue shrinks, and the audit log gains an entry.
+5. **Simulation lab.** Start "Privilege escalation" at 4x. It runs by itself, then stops at a gate. Approve once: it still waits for a second, different approver.
+6. **Policies.** Show the approval matrix, try the policy simulator, then turn on the kill switch. Return to the overview to see it flagged.
+7. **Isolation.** Change the URL to `/t/harbourline-bank` while signed in as Nodibazar: access denied.
+8. **Super Admin.** Sign in as Super Admin. Show clients (metadata only), run the **isolation probe** (every attempt blocked), then start a **support session** on Harbourline. Note the banner, the countdown, and that nothing can be changed.
+9. **Reset** from the account menu returns everything to the starting state.
+
+## What is real and what is simulated
+
+| Real in this repo | Simulated |
+| --- | --- |
+| The permission matrix, enforced in every service call and tested | Authentication: demo password, any-six-digits MFA, fake SSO |
+| Tenant isolation rules and the cross-tenant audit trail | Every "AI": agents, summaries and Ask AEGIS answers are scripted, deterministic data |
+| Two-approver policy logic, self-approval block, kill switch | Integrations, scans, log ingestion, billing, email |
+| Support-session lifecycle, expiry on the demo clock | Latency (a fixed 140 ms delay so loading states show) |
+| Deterministic data generation from a seeded generator | The clock: a simulated time starting 22 Dec 2026, 09:30 UTC |
+
+Rules the data follows: no `Math.random()` (a test fails if it appears in source), `.example` domains only, IPs only from documentation ranges (192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24). State is stored in `localStorage` under a versioned key and falls back to a clean seed if it is missing or incompatible.
+
+## Connecting a real backend
+
+The UI calls only typed functions in `frontend/src/services/`. Keep the signatures, replace the bodies with HTTP calls, and map errors to the five `ServiceError` codes. The full contract, including every function, its permission, error mapping and the isolation rules a backend must keep, is in [`docs/API_CONTRACT.md`](docs/API_CONTRACT.md). What clients send in (log shippers, SDK, ingestion keys) is in [`docs/CLIENT-INTEGRATION.md`](docs/CLIENT-INTEGRATION.md).
+
+## Architecture
+
+```
+frontend/src
+  domain/       Zod schemas, permission matrix, tenant context, approval policy, simulation types
+  data/         seeded generator, tenant profiles, incident templates, demo accounts
+  services/     the only layer UI may call (the future API boundary)
+  sim/          deterministic simulation engine and four scenarios
+  stores/       one persisted Zustand store (db, clock, session, theme, simulation)
+  features/     one folder per screen group (client + admin + auth + demo)
+  components/   ui primitives (Radix + cva), shared, charts, layout, guards
+  app/          Next.js routes: /login, /t/[slug]/..., /admin/...
+tests/          Vitest: data integrity, isolation, permissions, simulation, admin
+e2e/            Playwright: 13 flows, axe accessibility audit, screenshot generator
+```
+
+Stack: Next.js 16 (App Router), React 19, strict TypeScript, Tailwind 4, Radix, lucide, Recharts, React Flow, Zustand, Zod, React Hook Form, Vitest, Playwright with axe-core. Design choices and the reasons for them are in [`docs/DECISIONS.md`](docs/DECISIONS.md); build phases in [`docs/PLAN.md`](docs/PLAN.md); screen checklist in [`docs/SCREENS.md`](docs/SCREENS.md).
+
+## Verification
+
+Run on the branch `feat/quality-and-docs`:
+
+- `tsc --noEmit`, ESLint and `next build`: clean.
+- Vitest: 45 tests pass.
+- Playwright: 13 flow tests pass (login and MFA, redirects, role limits on approvals, cross-tenant denial and audit, filters surviving reload, simulation through a real approval gate, kill switch, support session, platform-support limits, isolation probe, reset).
+- axe-core (WCAG 2.0/2.1 A and AA, serious and critical): zero violations on the client portal, admin portal and login, in dark and light themes. This is an automated scan only. It does not replace testing with a screen reader.
+- Screenshots at 1440 px in both themes are in [`docs/screenshots`](docs/screenshots).
+
+## Known limits
+
+- Desktop first. Layouts adapt down to tablet and a mobile navigation drawer exists, but small screens were checked less than 1440 px.
+- Tables are accessible plain tables, not TanStack Table: sorting and paging are done in services.
+- Native `<select>` elements are used in place of Radix Select for reliability and accessibility.
+- There is no real-time sync between browser tabs.
+- Data persists per browser. Clear it with **Reset demo**.
+
+## Roadmap
+
+Real authentication and SSO, an ingestion API, a real agent runtime behind the same approval gate, per-tenant encryption, and a signed, exportable audit trail.
 
 ---
 
-## Limitations
-
-- All data is fictional and resets on page reload. There is no backend, database or persistence.
-- There are no real agents, scans, integrations or defensive actions. "AI" behavior is scripted and deterministic.
-- Authentication is not implemented. The user is a fixed demo analyst.
-- Desktop is the primary target. Smaller screens are supported but less polished.
-- There is no automated test suite yet.
-
-## Roadmap ideas
-
-- Backend API and persistence for incidents, approvals and audit records.
-- Real telemetry ingestion adapters behind the same event types.
-- LLM-backed agent reasoning with the existing policy and approval gates.
-- Role-based access control and multi-tenant environments.
-- Automated tests for the simulation engine and key flows.
-
----
-
-## Naming and data notes
-
-Vulnerability identifiers use the `DEMO-VULN-2026-NNN` form and are **not** real CVEs. Network indicators use documentation-reserved address ranges. Any resemblance to real assets or organizations is coincidental.
+*AEGIS is a concept and demonstration. All names, organizations and data are fictional and any resemblance to real ones is coincidental.*

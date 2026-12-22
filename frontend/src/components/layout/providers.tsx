@@ -22,11 +22,18 @@ export function Providers({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!hydrated) return;
     let timer: ReturnType<typeof setTimeout> | undefined;
+    let dirty = false;
+    const flush = () => { clearTimeout(timer); if (dirty) { dirty = false; persistNow(); } };
     const unsub = useApp.subscribe(() => {
+      dirty = true;
       clearTimeout(timer);
-      timer = setTimeout(persistNow, 400);
+      timer = setTimeout(flush, 400);
     });
-    return () => { clearTimeout(timer); unsub(); };
+    // A reload or tab close inside the debounce window must not lose the last change.
+    const onHide = () => { if (document.visibilityState === "hidden") flush(); };
+    window.addEventListener("pagehide", flush);
+    document.addEventListener("visibilitychange", onHide);
+    return () => { flush(); unsub(); window.removeEventListener("pagehide", flush); document.removeEventListener("visibilitychange", onHide); };
   }, [hydrated]);
 
   return (

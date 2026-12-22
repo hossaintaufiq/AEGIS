@@ -67,7 +67,7 @@ export function IncidentDetailView({ slug, id }: { slug: string; id: string }) {
                   <li key={i}>
                     <p>{n.text}</p>
                     <div className="mt-1 flex flex-wrap gap-1.5">
-                      {n.evidenceIds.map((eid) => { const e = evMap.get(eid); return e ? <button key={eid} onClick={() => setEvidenceOpen(e)} className="inline-flex items-center gap-1 rounded-md border border-line-strong bg-raised px-1.5 py-0.5 text-xs text-accent hover:bg-line" aria-label={`Open evidence ${eid}`}><FileSearch className="size-3" aria-hidden />{e.kind}</button> : null; })}
+                      {n.evidenceIds.map((eid) => { const e = evMap.get(eid); return e ? <button key={eid} onClick={() => setEvidenceOpen(e)} className="inline-flex items-center gap-1 rounded-md border border-line-strong bg-raised px-1.5 py-0.5 text-xs text-accent hover:bg-line" aria-label={`${e.kind}, open evidence ${eid}`}><FileSearch className="size-3" aria-hidden />{e.kind}</button> : null; })}
                     </div>
                   </li>
                 ))}
