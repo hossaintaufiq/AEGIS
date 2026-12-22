@@ -31,13 +31,13 @@
 
 ## Super Admin portal `/admin`
 - [x] overview
-- [ ] clients, clients/[id], clients/new (wizard)
+- [x] clients, clients/[id], clients/new (wizard)
 - [x] agents (fleet ops)
-- [ ] usage
-- [ ] billing
-- [ ] health
-- [ ] templates
-- [ ] isolation
+- [x] usage
+- [x] billing
+- [x] health
+- [x] templates
+- [x] isolation
 - [x] audit
 - [x] team
 - [x] settings
@@ -47,4 +47,4 @@
 - [ ] command palette (Ctrl/Cmd+K), notifications, breadcrumbs, user menu
 - [ ] dark and light themes
 - [ ] guided demo (Ctrl/Cmd+Shift+D), role/tenant switcher, full reset
-- [ ] demo-environment label visible in both portals and on login
+- [x] demo-environment label visible in both portals and on login

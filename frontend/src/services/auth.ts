@@ -74,6 +74,7 @@ export const authService = {
     if (reason.trim().length < 10) throw new ServiceError("invalid", "Give a reason of at least 10 characters.");
     const tenant = s.db.tenants.find((t) => t.id === tenantId);
     if (!tenant) throw new ServiceError("not_found", "Not found");
+    if (minutes > s.platform.maxSupportMinutes) throw new ServiceError("invalid", `Platform policy allows at most ${s.platform.maxSupportMinutes} minutes.`);
     const startedAt = nowIso();
     const session: SupportSession = { id: newId("sup"), tenantId, adminId, reason: reason.trim(), startedAt, expiresAt: new Date(Date.parse(startedAt) + minutes * 60000).toISOString(), endedAt: null };
     s.db.supportSessions.push(session);
