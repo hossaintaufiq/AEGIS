@@ -1,3 +1,5 @@
+import type { Agent, Vulnerability } from "./schemas";
+
 export type ScenarioId = "credential-abuse" | "privilege-escalation" | "vulnerability-exposure" | "false-positive";
 
 export type SimPhase = "idle" | "running" | "paused" | "waiting_approval" | "ended";
@@ -17,4 +19,6 @@ export interface SimState {
   actionId: string | null;
   ending: SimEnding | null;
   log: { at: string; agent: string; text: string }[];
+  /** Seed values for state a run touches, so reset restores it exactly. */
+  baseline: { agents: Agent[]; vulns: { id: string; status: Vulnerability["status"] }[] };
 }
