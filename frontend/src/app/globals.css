@@ -141,3 +141,26 @@ body {
   56% { opacity: 1; }
   80%, 100% { transform: scale(2); opacity: 0; }
 }
+
+/* The public landing page is always dark: the 3D scene needs a night background. */
+.cyber {
+  color-scheme: dark;
+  --bg: #050914;
+  --surface: #0a1120;
+  --raised: #111c30;
+  --line: #1b2a42;
+  --line-strong: #2b4266;
+  --fg: #eef4fb;
+  --muted: #a9b9cf;
+  --dim: #8295ad;
+  --accent: #4cc0ff;
+  --accent-fg: #04121f;
+  --accent-soft: rgba(76, 192, 255, 0.14);
+  --ok: #34d399;
+  --ok-soft: rgba(52, 211, 153, 0.14);
+  --warn: #f6c343;
+  --warn-soft: rgba(246, 195, 67, 0.14);
+  --crit: #ff6b78;
+  background: var(--bg);
+  color: var(--fg);
+}
